@@ -6,12 +6,12 @@ A multi-agent Telegram bot for curating, indexing, and searching a personal know
 
 ```mermaid
 flowchart LR
-    TG["Telegram Message\\n(Forum Topic)"] --> Bot["telegram_bot.py"]
-    Bot --> DB["SQLite Store\\n(Messages & Metadata)"]
-    Bot --> Router["agent_router.py\\n(Topic Router)"]
-    Router --> Agents["Specialized Agents\\n(AI Engineering, Career, Ideas,\\nJournal, Health, Wealth, Rants, General)"]
-    Agents --> Tools["Web Search & Scrape\\n(Firecrawl / Jina fallback)"]
-    Bot --> Worker["indexing_worker.py\\n(Hybrid Indexing & Deduplication)"]
+    TG["Telegram Message<br/>(Forum Topic)"] --> Bot["telegram_bot.py"]
+    Bot --> DB["SQLite Store<br/>(Messages & Metadata)"]
+    Bot --> Router["agent_router.py<br/>(Topic Router)"]
+    Router --> Agents["Specialized Agents<br/>(AI Engineering, Career, Ideas,<br/>Journal, Health, Wealth, Rants, General)"]
+    Agents --> Tools["Web Search & Scrape<br/>(Firecrawl / Jina fallback)"]
+    Bot --> Worker["indexing_worker.py<br/>(Hybrid Indexing & Deduplication)"]
     Worker --> DB
     Agents --> Reply["Formatted Reply"]
     Reply --> TG
