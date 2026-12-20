@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: test
+      OPENROUTER_API_KEY: test
+      DB_PATH: /tmp/kb_ci.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run python test_url_deduplication.py
+      - run: DB_PATH=/tmp/kb_ci_bugs.db uv run python test_bug_fixes.py

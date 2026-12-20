@@ -1,5 +1,7 @@
 # KnowledgeBot
 
+[![CI](https://github.com/VenkateshDas/knowledgebot/actions/workflows/ci.yml/badge.svg)](https://github.com/VenkateshDas/knowledgebot/actions/workflows/ci.yml)
+
 A multi-agent Telegram bot for curating, indexing, and searching a personal knowledge base. Messages posted into Telegram topics are routed to specialized [Agno](https://docs.agno.com) agents, scraped and summarized when links are present, persisted to SQLite, and indexed for retrieval.
 
 ## Architecture
